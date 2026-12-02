@@ -221,8 +221,8 @@ struct LinkItemDetailView: View {
                         .disabled(linkItem.to.isEmpty)
                     }
 
-                    if Config.mirrors(from: linkItem.from) {
-                        Text("Kept as a real folder, not a link, so plug-in installers can write to it. Takeover copies newer files both ways between it and To every 10 minutes; deleting a file doesn't delete it from the other side.")
+                    if Config.isAudioFolder(from: linkItem.from) {
+                        Text("Audio plug-ins and presets are synced by Audio Bunny, not Takeover, so this location can't be installed. Plug-in installers can't write into these folders through a link.")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -443,9 +443,7 @@ struct LinkItemDetailView: View {
     private var missingSourceWarning: String? {
         guard !LinkItemInstaller.sourceExists(linkItem.from) else { return nil }
         if !linkItem.to.isEmpty, FileOps.exists(Config.expandedDestinationPath(for: linkItem.to)) {
-            return Config.mirrors(from: linkItem.from)
-                ? "This path doesn't exist on this Mac. Installing copies your synced copy here."
-                : "This path doesn't exist on this Mac. Installing links it to your synced copy."
+            return "This path doesn't exist on this Mac. Installing links it to your synced copy."
         }
         return "This path doesn't exist on this Mac, so there's nothing to sync yet. Installing links an empty folder here."
     }

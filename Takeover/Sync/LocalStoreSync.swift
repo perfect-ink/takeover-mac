@@ -5,7 +5,6 @@ import Foundation
 /// write into iCloud Drive through a link), so their files only reach the
 /// settings folder through this backup. The app runs it at start and every
 /// few minutes; the background agent does the same while the app is closed.
-/// The same pass copies mirrored folders both ways (see FolderMirror).
 enum LocalStoreSync {
     static let interval: UInt64 = 10 * 60 * 1_000_000_000
 
@@ -21,10 +20,7 @@ enum LocalStoreSync {
                 if let error = LocalStoreBackup.backUp(from: link.from, to: link.to) {
                     print(error)
                 }
-            }
-            // Mirrored folders (audio plug-ins and presets) copy both ways.
-            FolderMirror.syncAll()
-        }
+            }        }
     }
 
     /// Runs `backUpAll` now and then every `interval`, for the life of the caller's task.

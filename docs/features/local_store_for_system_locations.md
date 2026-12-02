@@ -32,4 +32,5 @@ macOS doesn't let system services open files in iCloud Drive (or Dropbox) throug
 ## History
 
 - Implemented 2026-11-16, after the Native Instruments installer failed through a link into iCloud Drive. Not compiled locally (Linux session); the GitHub Actions build on main compiles it. Not yet in a release.
-- 2026-11-18: `/Library/Audio` no longer uses the local store; it's mirrored as a real folder instead (see [audio_folder_mirror.md](audio_folder_mirror.md)).
+- 2026-11-18: `/Library/Audio` no longer uses the local store; it's mirrored as a real folder instead.
+- 2026-12-02: `/Library/Audio` isn't synced by Takeover at all; Audio Bunny syncs it (see [audio_folders.md](audio_folders.md)).

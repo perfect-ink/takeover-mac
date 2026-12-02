@@ -31,25 +31,24 @@ struct Config {
     static let localStoreRoot = "/Users/Shared/Takeover"
 
     /// True for sources outside the home folder, e.g.
-    /// /Library/Application Support/Native Instruments/Kontakt 8, other than
-    /// the mirrored ones.
+    /// /Library/Application Support/Native Instruments/Kontakt 8.
     static func usesLocalStore(from: String) -> Bool {
-        guard !from.isEmpty, !mirrors(from: from) else { return false }
+        guard !from.isEmpty, !isAudioFolder(from: from) else { return false }
         let source = PathUtility.expandTildeToRealHome(from)
         let home = PathUtility.getRealHomeDirectory()
         return !(source == home || source.hasPrefix(home + "/"))
     }
 
-    /// Folders that plug-in installers write into, as root: kept as real
-    /// folders and copied both ways with the settings folder instead of
-    /// linked (see FolderMirror).
-    static let mirroredFolders = ["/Library/Audio", "~/Library/Audio"]
+    /// Audio plug-in and preset folders. Plug-in installers write into them as
+    /// root and fail through a link, so Takeover leaves them alone: Audio Bunny
+    /// syncs them (Alex, 2026-12-02).
+    static let audioFolders = ["/Library/Audio", "~/Library/Audio"]
 
-    /// True for sources in or under `mirroredFolders`, e.g. ~/Library/Audio/Presets.
-    static func mirrors(from: String) -> Bool {
+    /// True for sources in or under `audioFolders`, e.g. ~/Library/Audio/Presets.
+    static func isAudioFolder(from: String) -> Bool {
         guard !from.isEmpty else { return false }
         let source = (PathUtility.expandTildeToRealHome(from) as NSString).standardizingPath.lowercased()
-        return mirroredFolders.contains { folder in
+        return audioFolders.contains { folder in
             let root = PathUtility.expandTildeToRealHome(folder).lowercased()
             return source == root || source.hasPrefix(root + "/")
         }

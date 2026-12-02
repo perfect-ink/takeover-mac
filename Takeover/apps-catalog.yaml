@@ -39,7 +39,7 @@
 # this file: the Mac app keeps whichever copy (fetched, cached or bundled) has
 # the highest version, and CI refuses a change that doesn't raise it
 # (bin/check-catalog-versions).
-version: 10
+version: 11
 
 os_recipies:
   - name: Dock Orientation
@@ -460,24 +460,9 @@ apps:
         path: ~/.config/borders
 
   # Music and audio
-  # Plug-in installers write into the Audio folders as root, and failed when
-  # they were links (into iCloud Drive or the local store). The Mac app keeps
-  # every path under /Library/Audio and ~/Library/Audio a real folder and
-  # copies it both ways with the synced copy instead of linking it, so the
-  # whole Plug-Ins and Presets folders sync (Alex, 2026-11-18). Vendor recipes
-  # below leave their Audio/Presets subfolders to these.
-  - name: Audio Plug-Ins
-    files:
-      - name: Library Audio Plug-Ins
-        path: /Library/Audio/Plug-Ins
-      - name: User Audio Plug-Ins
-        path: ~/Library/Audio/Plug-Ins
-  - name: Audio Presets
-    files:
-      - name: Library Audio Presets
-        path: /Library/Audio/Presets
-      - name: User Audio Presets
-        path: ~/Library/Audio/Presets
+  # Audio plug-ins and presets (/Library/Audio, ~/Library/Audio) are synced by
+  # Audio Bunny, not Takeover (Alex, 2026-12-02): plug-in installers write
+  # there as root and fail through links. No recipe may list a path there.
   # Ableton's Application Support folder also holds each Live version's
   # Unlock folder (machine-bound authorization), so only its Library is synced.
   # ~/Music/Ableton also holds Factory Packs (gigabytes of downloads Live
@@ -654,8 +639,8 @@ apps:
       - name: User Acrobat JavaScripts
         path: ~/Library/Application Support/Adobe/Acrobat/DC/JavaScripts
 
-  # Audio plug-in vendors. Each syncs the vendor's own folders; their
-  # Audio/Presets subfolders come with Audio Presets above.
+  # Audio plug-in vendors. Each syncs the vendor's own settings folders;
+  # their Audio/Plug-Ins and Audio/Presets subfolders are Audio Bunny's.
   - name: Serum (Xfer Records)
     files:
       - name: User Application Support

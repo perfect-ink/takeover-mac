@@ -1,9 +1,11 @@
 # Builds Takeover.app on a GitHub-hosted Mac.
 #
-#   push to main / manual run  -> Takeover.dmg as a workflow artifact (Actions tab)
+#   manual run                 -> Takeover.dmg as a workflow artifact (Actions tab)
 #   push a tag like v1.2.0     -> GitHub Release with Takeover-1.2.0.dmg and the CLI
 #                                 (`make release` bumps VERSION and pushes the tag)
 #   publish a release          -> same files attached to that release
+#
+# Pushes to main run nothing: tests and builds run only for a release.
 #
 # Without signing secrets the app is signed ad hoc (same as `make package` on a
 # Mac with no Apple Development identity), so the first launch needs
@@ -19,7 +21,6 @@ name: Build
 
 on:
   push:
-    branches: [main]
     tags: ['v*']
   release:
     types: [published]
@@ -142,6 +143,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PERFCT_INK_DEPLOY_TOKEN }}
         run: |
-          if [ -z "$GH_TOKEN" ]; then echo "PERFCT_INK_DEPLOY_TOKEN not set; the site picks this up at its next scheduled rebuild."; exit 0; fi
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::PERFCT_INK_DEPLOY_TOKEN not set; perfectink.org shows this release after its next deploy."; exit 0; fi
           gh api repos/perfect-ink/perfectink.org/dispatches -f event_type=app-released \
             -f "client_payload[repo]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"

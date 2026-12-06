@@ -8,7 +8,7 @@ The app and the recipe catalogs each have a version, so it's always clear which 
 - The build number (`CURRENT_PROJECT_VERSION`, `CFBundleVersion`) is the commit count (`git rev-list --count HEAD`), so it rises with every commit and is the same for a local and a CI build of one commit.
 - `make version` prints both, for example `1.0.0 (95)`.
 - `make release` (`BUMP=patch`, `minor` or `major`; patch by default) bumps `VERSION`, commits `Release vX.Y.Z`, tags `vX.Y.Z` and pushes main and the tag. It refuses a dirty tree, a branch other than main, a main behind `origin/main`, or an existing tag. Patch for fixes, minor for new features and UI changes; a major bump is Alex's call. Nothing else bumps `VERSION` (docs/rules/versioning.md).
-- CI (`.github/workflows/build.yml`) builds every push with `VERSION` and fails a tag that doesn't match it, so a release is always cut with `make release`. A tag push publishes the GitHub Release (`Takeover-X.Y.Z.dmg` and the CLI zip); other builds are named `X.Y.Z-<sha>`.
+- CI (`.github/workflows/build.yml`) runs only for a release (a `v*` tag push or a published release, plus manual runs), tests and builds with `VERSION`, and fails a tag that doesn't match it, so a release is always cut with `make release`. A tag push publishes the GitHub Release (`Takeover-X.Y.Z.dmg` and the CLI zip); other builds are named `X.Y.Z-<sha>`.
 - The Settings window (Takeover > Settings) shows the app version and both catalogs' versions at the bottom left, for bug reports.
 
 ## Catalog versions

@@ -47,5 +47,5 @@ injected matcher).
 ## History
 
 - Implemented 2026-11-16. Swift wasn't compiled or tested in the cloud
-  session; the macOS Build workflow on push to main runs the build and
+  session; the macOS Build workflow (on release) runs the build and
   `make test`. Not tried on a Mac with Live installed.
